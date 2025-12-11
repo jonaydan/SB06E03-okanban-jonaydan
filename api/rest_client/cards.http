@@ -1,0 +1,32 @@
+@url = http://localhost:3000
+
+### Récupération de toutes les cards
+GET {{url}}/cards
+
+### Récupération de toutes les cards d'une liste
+GET {{url}}/cards/by-list/1
+
+### Récupération d'une card
+GET {{url}}/cards/7
+
+### Création d'une card
+POST {{url}}/cards
+Content-Type: application/json
+
+{
+    "content": "Raclette",
+    "position": 4,
+    "color": "#e2d408",
+    "list_id": 1
+}
+
+### Modification d'une card
+PATCH {{url}}/cards/7
+Content-Type: application/json
+
+{
+    "content": "Raclette x12"
+}
+
+### Suppression d'une card
+DELETE {{url}}/cards/7

@@ -1,11 +1,13 @@
+@url = http://localhost:3000
+
 ### Récupération de toutes les listes
-GET http://localhost:3000/lists
+GET {{url}}/lists
 
 ### Récupération d'une liste par son id
-GET http://localhost:3000/lists/1
+GET {{url}}/lists/1
 
 ### Création d'une liste
-POST http://localhost:3000/lists
+POST {{url}}/lists
 Content-Type: application/json
 
 {
@@ -14,7 +16,7 @@ Content-Type: application/json
 }
 
 ### Mise à jour d'une liste
-PATCH http://localhost:3000/lists/1
+PATCH {{url}}/lists/1
 Content-Type: application/json
 
 {
@@ -22,4 +24,4 @@ Content-Type: application/json
 }
 
 ### Suppression d'une liste
-DELETE http://localhost:3000/lists/12
+DELETE {{url}}/lists/12
