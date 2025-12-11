@@ -1,5 +1,5 @@
 import express from 'express'
-import { getAll, getById, create, getAllById, update, updateById, deleteById } from '../controllers/list.controller.js'
+import { getAll, getById, create, updateById, deleteById } from '../controllers/list.controller.js'
 import { validateId } from '../middlewares/common.middleware.js'
 import { validateListCreation, validatCardupdate, validateListUpdate } from '../middlewares/list.middleware.js'
 

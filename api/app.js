@@ -2,7 +2,7 @@ import express from 'express'
 import "dotenv/config"
 import listRoutes from "./routes/list.routes.js"
 import cardRoutes from "./routes/card.routes.js"
-import { errorHandler } from './middlewares/common.middleware.js'
+import { errorHandler,notFoundHandler } from './middlewares/common.middleware.js'
 
 const PORT = process.env.PORT
 const app = express()
@@ -11,6 +11,9 @@ const app = express()
 app.use(express.json())
 app.use('/lists', listRoutes)
 app.use('/cards', cardRoutes)
+
+// Gestionnaire des erreurs 404
+app.use(notFoundHandler)
 
 // Gestionnaire des erreurs 500
 app.use(errorHandler)

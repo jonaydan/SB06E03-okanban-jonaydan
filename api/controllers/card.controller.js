@@ -1,51 +1,32 @@
 import { Card } from '../models/index.js'
+import { BaseController } from './base.controller.js'
 import { StatusCodes } from 'http-status-codes'
 
-// Récupération de toutes les cards
-export async function getAll(req, res, next) {
-    try {
-        const cards = await Card.findAll()
-        res.status(StatusCodes.OK).json(cards)
-    } catch (error) {
-        next(error)
+class CardController extends BaseController {
+    constructor() {
+        super(Card)
     }
 
-}
+    async getAllByListId(req, res, next) {
+        const list_id = parseInt(req.params.id)
 
-// Récupération de toutes les cards qui sont dans une liste définie
-export async function getAllByListId(req, res, next) {
-    const list_id = req.params.id
-
-    try {
-        const cards = await Card.findAll({
-            where: { list_id },
-            include: req.query.include ?? ""
-        })
-        res.status(StatusCodes.OK).json(cards)
-    } catch (error) {
-        next(error)
-    }
-}
-
-export async function getById(req, res, next) {
-    const id = parseInt(req.params.id)
-    try {
-        const card = await Card.findByPk(id)
-        if (!card) {
-            return res.status(StatusCodes.NOT_FOUND).json({ error: 'Card not found' })
+        try {
+            const cards = await this.model.findAll({
+                where: { list_id },
+                include: req.query.include ?? ""
+            })
+            res.status(StatusCodes.OK).json(cards)
+        } catch (error) {
+            next(error)
         }
-        res.status(StatusCodes.OK).json(card)
-    } catch (error) {
-        next(error)
     }
 }
 
-// Création d'une card
-export async function create(req, res, next) {
-    try {
-        const card = await Card.create(req.body)
-        res.status(StatusCodes.CREATED).json(card)
-    } catch (error) {
-        next(error)
-    }
-}
+const oCardController = new CardController()
+
+export const getAll = oCardController.getAll.bind(oCardController)
+export const getById = oCardController.getById.bind(oCardController)
+export const getAllByListId = oCardController.getAllByListId.bind(oCardController)
+export const create = oCardController.create.bind(oCardController)
+export const update = oCardController.update.bind(oCardController)
+export const deleteById = oCardController.deleteById.bind(oCardController)
