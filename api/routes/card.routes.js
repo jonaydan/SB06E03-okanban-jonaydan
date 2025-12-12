@@ -1,14 +1,13 @@
-import express from 'express'
-import { getAll, getById, getAllByListId, create } from '../controllers/card.controller.js'
-import { validateId } from '../middlewares/common.middleware.js'
-import { validateCardCreation } from '../middlewares/card.middleware.js'
+import { Router } from 'express';
+import { cardController } from '../controllers/card.controller.js';
 
-const router = express.Router()
+const router = Router();
 
-// Mes routes pour les cards
-router.get('/', getAll) // Récupére toutes les cards
-router.get('/:id', validateId, getById) // Récupére une card
-router.get('/by-list/:id', validateId, getAllByListId) // Récupére toutes les cards d'une liste
-router.post('/', validateCardCreation, create) // Création d'une card
+router.get('/', cardController.getAll);
+router.get('/by-list/:id', cardController.getAllByListId);  // Route spécifique AVANT la route générique
+router.get('/:id', cardController.getById);  // Route générique APRÈS
+router.post('/', cardController.create);
+router.patch('/:id', cardController.updateById);
+router.delete('/:id', cardController.deleteById);
 
-export default router
+export default router;

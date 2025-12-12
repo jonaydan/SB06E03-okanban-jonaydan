@@ -7,7 +7,7 @@ GET {{url}}/cards
 GET {{url}}/cards/by-list/1
 
 ### Récupération d'une card
-GET {{url}}/cards/7
+GET {{url}}/cards/1
 
 ### Création d'une card
 POST {{url}}/cards
@@ -21,7 +21,7 @@ Content-Type: application/json
 }
 
 ### Modification d'une card
-PATCH {{url}}/cards/7
+PATCH {{url}}/cards/1
 Content-Type: application/json
 
 {
@@ -29,4 +29,4 @@ Content-Type: application/json
 }
 
 ### Suppression d'une card
-DELETE {{url}}/cards/7
+DELETE {{url}}/cards/8

@@ -24,3 +24,14 @@ export function validateCardCreation(req, res, next) {
     next()
     
 }
+export const validateCardUpdate = (req, res, next) => {
+  const { content, position, ListId } = req.body;
+  if (!content || typeof content !== 'string' || content.trim() === '') {
+    return res.status(400).json({ error: 'Le contenu de la carte est requis' });
+  }
+  next();
+};
+
+
+
+
