@@ -11,12 +11,17 @@ export function validateId(req, res, next) {
 }
 
 export function errorHandler(err, req, res, next) {
-    
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
         error: true,
         message: err.message,
         details: err.stack
     })
-
     next()
+}
+
+export function notFoundHandler(req, res, next) {
+    res.status(StatusCodes.NOT_FOUND).json({
+        error: true,
+        message: 'Route non trouvée'
+    })
 }

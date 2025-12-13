@@ -1,18 +1,27 @@
-import express from 'express';
-import cardRoutes from './routes/card.routes.js';  // <-- Vérifie cette ligne
+import express from 'express'
+import "dotenv/config"
+import listRoutes from "./routes/list.routes.js"
+import cardRoutes from "./routes/card.routes.js"
+import tagRoutes from "./routes/tag.routes.js"
+import { errorHandler, notFoundHandler } from './middlewares/common.middleware.js'
 
 const app = express();
-app.use(express.json());  // Middleware pour parser le JSON
 
-// Montage des routes pour les cartes
-app.use('/cards', cardRoutes);  // <-- Vérifie cette ligne
+// Middleware pour parser le JSON
+app.use(express.json())
 
-// Middleware 404 (doit être en dernier)
-app.use((req, res) => {
-  res.status(404).json({ error: 'Route non trouvée' });
-});
+// Appels à nos routes
+app.use('/lists', listRoutes)
+app.use('/cards', cardRoutes)
+app.use('/tags', tagRoutes)
 
-const PORT = 3000;
+// Gestionnaire des erreurs 404
+app.use(notFoundHandler)
+
+// Gestionnaire des erreurs 500
+app.use(errorHandler)
+
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`Server listening on PORT: ${PORT}`);
+  console.log(\`Server listening on PORT: \${PORT}\`);
 });
