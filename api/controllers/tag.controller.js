@@ -1,8 +1,14 @@
 import Tag from '../models/tag.model.js';
 
-export const getAll = async (req, res) => {
-  const tags = await Tag.findAll();
-  res.json(tags);
+export const getAll = async (req, res, next) => {
+  try {
+    const tags = await Tag.findAll();
+    res.json(tags);
+  } catch (error) {
+    // Sans try/catch, une erreur de base devenait une rejection non gérée
+    // et la requête ne recevait aucune réponse.
+    next(error);
+  }
 };
 
 export const create = async (req, res) => {
@@ -17,13 +23,17 @@ export const create = async (req, res) => {
   }
 };
 
-export const getById = async (req, res) => {
-  const { id } = req.params;
-  const tag = await Tag.findByPk(id);
-  if (!tag) {
-    return res.status(404).json({ error: 'Tag non trouvé' });
+export const getById = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const tag = await Tag.findByPk(id);
+    if (!tag) {
+      return res.status(404).json({ error: 'Tag non trouvé' });
+    }
+    res.json(tag);
+  } catch (error) {
+    next(error);
   }
-  res.json(tag);
 };
 
 // Associer un tag à une carte
